@@ -22,3 +22,9 @@ def read_file(path: str) -> str:
 def write_file(path: str, content: str):
     with open(path, "w") as f:
         f.write(content)
+
+def validate_plaintext(pt: str):
+    if len(pt) != 64:
+        raise ValueError("Plaintext must be exactly 64-bit binary string")
+    if any(b not in "01" for b in pt):
+        raise ValueError("Plaintext must contain only 0 and 1")
