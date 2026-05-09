@@ -28,3 +28,36 @@ def validate_plaintext(pt: str):
         raise ValueError("Plaintext must be exactly 64-bit binary string")
     if any(b not in "01" for b in pt):
         raise ValueError("Plaintext must contain only 0 and 1")
+
+def main():
+    setup_logger()
+
+    logging.info("DES One-Round Encryption Started")
+
+    try:
+        plaintext = read_file("data/plaintext.txt")
+        subkey = get_subkey("data/subkey.txt")
+
+        validate_plaintext(plaintext)
+
+        logging.info(f"Plaintext loaded: {plaintext}")
+        logging.info(f"Subkey loaded: {subkey}")
+
+        ciphertext = des_one_round(
+            plaintext=plaintext,
+            subkey=subkey,
+            trace=True
+        )
+
+        write_file("results/output.txt", ciphertext)
+
+        logging.info(f"Ciphertext generated: {ciphertext}")
+        logging.info("DES One-Round Completed Successfully")
+
+    except Exception as e:
+        logging.error(f"Error occurred: {str(e)}")
+        raise
+
+
+if __name__ == "__main__":
+    main()
