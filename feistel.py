@@ -78,3 +78,19 @@ def p_permutation(block: str) -> str:
     Applies P-box permutation to 32-bit block
     """
     return permute(block, P_TABLE)
+
+# -----------------------------
+# Feistel function f(R, K)
+# -----------------------------
+def feistel_function(right: str, subkey: str) -> str:
+    """
+    DES Feistel function:
+    E(R) -> XOR -> S-box -> P-box
+    """
+
+    expanded = expand(right)
+    xored = xor(expanded, subkey)
+    substituted = sbox_substitution(xored)
+    permuted = p_permutation(substituted)
+
+    return permuted
