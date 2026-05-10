@@ -1,4 +1,6 @@
 from permutations import permute
+from sbox import SBOXES
+
 
 
 # -----------------------------
@@ -34,3 +36,25 @@ def xor(bits1: str, bits2: str) -> str:
         '0' if b1 == b2 else '1'
         for b1, b2 in zip(bits1, bits2)
     )
+    
+    
+# -----------------------------
+# S-box substitution
+# -----------------------------
+def sbox_substitution(bits48: str) -> str:
+    """
+    Converts 48-bit input into 32-bit output using 8 S-boxes
+    """
+    output = ""
+
+    for i in range(8):
+        block = bits48[i * 6:(i + 1) * 6]
+
+        row = int(block[0] + block[5], 2)
+        col = int(block[1:5], 2)
+
+        sbox_value = SBOXES[i][row][col]
+
+        output += format(sbox_value, '04b')
+
+    return output
